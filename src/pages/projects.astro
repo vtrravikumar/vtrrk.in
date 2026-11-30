@@ -3,10 +3,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 
 const allProjects = await getCollection("projects");
-const projects = allProjects.filter((project) => project.data.status === "Completed");
+const projects = allProjects.filter((project) => project.data.status === "Completed" || project.data.featured);
 ---
 
-<BaseLayout title="Projects — V.T.R. Ravi Kumar" description="Selected completed projects by V.T.R. Ravi Kumar.">
+<BaseLayout title="Projects — V.T.R. Ravi Kumar" description="Selected projects built and brought to meaningful milestones by V.T.R. Ravi Kumar.">
   <main id="main-content" tabindex="-1">
     <header>
       <p class="label">Projects</p>

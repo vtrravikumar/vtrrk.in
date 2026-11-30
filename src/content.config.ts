@@ -62,6 +62,7 @@ const projects = defineCollection({
     status: z.enum(["Active", "Exploring", "Paused", "Completed", "Archived"]).optional(),
     links: z.object({ label: z.string(), url: z.string().url() }).array().optional(),
     heroImage: z.string().optional(),
+    featured: z.boolean().default(false),
   }),
 });
 
