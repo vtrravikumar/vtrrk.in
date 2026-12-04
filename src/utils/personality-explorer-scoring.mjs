@@ -13,14 +13,14 @@ function scoreAxis(items, answers, minSum) {
     sum += (response - 3) * item.key;
   }
   const maxAbs = Math.abs(minSum);
-  const score = ((sum + maxAbs) / (maxAbs * 2)) * 100;
+  const score = Math.round(((sum + maxAbs) / (maxAbs * 2)) * 100);
   const letter = sum >= 0 ? "first" : "second";
   const strength = score >= 70 || score <= 30
     ? "clearer"
     : score >= 56 || score <= 44
       ? "moderate"
       : "close";
-  return { sum, score: Math.round(score), preference: letter, strength, balanced: sum === 0 };
+  return { sum, score, preference: letter, strength, balanced: sum === 0 };
 }
 
 export function scorePersonality(answers) {
