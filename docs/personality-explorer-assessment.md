@@ -148,10 +148,10 @@ Avoid unsupported claims about career suitability, mental health, relationship c
 ## 7. Sharing and privacy
 
 Sharing is a first-release feature:
-- **Share on X** opens `https://x.com/intent/tweet` with a concise, editable result summary and an invitation for others to take the assessment.
-- **Share on WhatsApp** uses the standard WhatsApp share URL with the same invitation.
+- **Share on X** opens an editable result summary and invitation link. Where the browser supports file sharing, use the native share sheet to include the illustrated PNG; otherwise the user can download and attach the image manually.
+- **Share on WhatsApp** uses the native share sheet to send the illustrated PNG with the invitation and assessment link where supported; otherwise it opens the standard WhatsApp share URL with text and link.
 - **Copy result link** copies the canonical tool URL, not answers or a unique personal-result URL.
-- **Download result card** creates a PNG locally in the browser.
+- **Download result card** creates a locally rendered PNG containing the matching personality illustration, profile, scores, behavioural style and assessment link.
 - Sharing must be user-initiated. Never auto-post.
 - Do not include raw answers, detailed scores, name, email, or other personal data in a share URL.
 - Include campaign tags only on the public tool link if useful for aggregate traffic measurement; do not encode the person's result in analytics identifiers.
