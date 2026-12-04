@@ -3,12 +3,11 @@ import assert from "node:assert/strict";
 import { QUESTIONS, STYLE_PROFILES } from "../src/utils/personality-explorer-data.mjs";
 import { scorePersonality, validateQuestionBank } from "../src/utils/personality-explorer-scoring.mjs";
 
-function answersFor({ core = "first", style = "first" } = {}) {
+function answersFor({ core = "first", style = "first", dimensions = {}, styles = {} } = {}) {
   return Object.fromEntries(QUESTIONS.map((question) => {
-    const first = question.axis.length === 2 && ["EI", "SN", "TF", "JP"].includes(question.axis)
-      ? core === "first"
-      : style === "first";
-    return [question.id, question.key === (first ? 1 : -1) ? 5 : 1];
+    const isCore = ["EI", "SN", "TF", "JP"].includes(question.axis);
+    const pole = isCore ? (dimensions[question.axis] ?? core) : (styles[question.axis] ?? style);
+    return [question.id, question.key === (pole === "first" ? 1 : -1) ? 5 : 1];
   }));
 }
 
@@ -60,4 +59,34 @@ test("rejects missing, invalid, and extra answers", () => {
 test("all eight behavioural-style combinations are represented", () => {
   assert.equal(Object.keys(STYLE_PROFILES).length, 8);
   assert.equal(new Set(Object.keys(STYLE_PROFILES)).size, 8);
+});
+
+test("each of the 16 preference-letter combinations is reachable", () => {
+  for (const ei of ["first", "second"]) {
+    for (const sn of ["first", "second"]) {
+      for (const tf of ["first", "second"]) {
+        for (const jp of ["first", "second"]) {
+          const result = scorePersonality(answersFor({ dimensions: { EI: ei, SN: sn, TF: tf, JP: jp } }));
+          assert.equal(result.type.length, 4);
+          assert.equal(result.type[0], ei === "first" ? "E" : "I");
+          assert.equal(result.type[1], sn === "first" ? "N" : "S");
+          assert.equal(result.type[2], tf === "first" ? "T" : "F");
+          assert.equal(result.type[3], jp === "first" ? "J" : "P");
+        }
+      }
+    }
+  }
+});
+
+test("each of the eight behavioural-style combinations is reachable", () => {
+  for (const wr of ["first", "second"]) {
+    for (const co of ["first", "second"]) {
+      for (const at of ["first", "second"]) {
+        const result = scorePersonality(answersFor({ styles: { WR: wr, CO: co, AT: at } }));
+        assert.equal(result.styleCode[0], wr === "first" ? "D" : "I");
+        assert.equal(result.styleCode[1], co === "first" ? "N" : "C");
+        assert.equal(result.styleCode[2], at === "first" ? "D" : "W");
+      }
+    }
+  }
 });
