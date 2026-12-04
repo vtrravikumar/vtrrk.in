@@ -270,14 +270,24 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   }
   async function shareResult(anchor,platform) {
     if(!latestResult)return;
+    const fallbackWindow=window.open("about:blank","_blank");
     const text=shareMessage(latestResult),url="https://vtrrk.in/tools/personality-explorer/";
     const blob=await createResultCardBlob(),file=blob?new File([blob],`vtrrk-personality-${latestResult.type.toLowerCase()}.png`,{type:"image/png"}):null;
     if(file&&navigator.share&&navigator.canShare?.({files:[file]})){
-      try{await navigator.share({files:[file],title:`My ${latestResult.type} personality profile`,text,url});$("share-feedback").textContent="Your illustrated result card and assessment link were shared.";return;}
-      catch(error){if(error?.name==="AbortError")return;}
+      try{
+        await navigator.share({files:[file],title:`My ${latestResult.type} personality profile`,text,url});
+        fallbackWindow?.close();
+        $("share-feedback").textContent="Your illustrated result card and assessment link were shared.";
+        return;
+      }catch(error){
+        if(error?.name==="AbortError"){fallbackWindow?.close();return;}
+      }
     }
-    $("share-feedback").textContent=platform==="x"?"Opening X with your result and assessment link. This browser cannot attach the image; download the card to attach it manually.":"Opening WhatsApp with your result and assessment link. This browser cannot attach the image; download the card to attach it manually.";
-    window.open(anchor.href,"_blank","noopener,noreferrer");
+    $("share-feedback").textContent=platform==="x"
+      ?"Opening X with your result and assessment link. This browser cannot attach the image; download the card to attach it manually."
+      :"Opening WhatsApp with your result and assessment link. This browser cannot attach the image; download the card to attach it manually.";
+    if(fallbackWindow)fallbackWindow.location.href=anchor.href;
+    else window.location.href=anchor.href;
   }
 
   function styleSummary(result) {
