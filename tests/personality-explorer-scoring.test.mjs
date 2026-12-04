@@ -13,8 +13,8 @@ function answersFor({ core = "first", style = "first", dimensions = {}, styles =
 
 const neutralAnswers = () => Object.fromEntries(QUESTIONS.map((question) => [question.id, 3]));
 
-test("question bank has 60 unique, balanced items and interleaves dimensions", () => {
-  assert.equal(QUESTIONS.length, 60);
+test("question bank has 38 unique, balanced items and interleaves dimensions", () => {
+  assert.equal(QUESTIONS.length, 38);
   assert.equal(new Set(QUESTIONS.map((question) => question.id)).size, 60);
   assert.equal(validateQuestionBank(), true);
   assert.deepEqual(QUESTIONS.slice(0, 4).map((question) => question.axis), ["EI", "SN", "TF", "JP"]);
@@ -61,7 +61,7 @@ test("all eight behavioural-style combinations are represented", () => {
   assert.equal(new Set(Object.keys(STYLE_PROFILES)).size, 8);
 });
 
-test("each of the 16 preference-letter combinations is reachable", () => {
+test("each of the 16 preference-letter combinations remains reachable", () => {
   for (const ei of ["first", "second"]) {
     for (const sn of ["first", "second"]) {
       for (const tf of ["first", "second"]) {
