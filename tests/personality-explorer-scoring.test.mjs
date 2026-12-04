@@ -15,7 +15,7 @@ const neutralAnswers = () => Object.fromEntries(QUESTIONS.map((question) => [que
 
 test("question bank has 38 unique, balanced items and interleaves dimensions", () => {
   assert.equal(QUESTIONS.length, 38);
-  assert.equal(new Set(QUESTIONS.map((question) => question.id)).size, 60);
+  assert.equal(new Set(QUESTIONS.map((question) => question.id)).size, 38);
   assert.equal(validateQuestionBank(), true);
   assert.deepEqual(QUESTIONS.slice(0, 4).map((question) => question.axis), ["EI", "SN", "TF", "JP"]);
 });
