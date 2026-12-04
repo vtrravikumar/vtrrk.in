@@ -34,7 +34,7 @@ export function scorePersonality(answers) {
   const dimensions = {};
   for (const axis of CORE_AXES) {
     const items = QUESTIONS.filter((question) => question.axis === axis);
-    dimensions[axis] = scoreAxis(items, answers, -24);
+    dimensions[axis] = scoreAxis(items, answers, -16);
   }
 
   const type = CORE_AXES.map((axis) => {
@@ -46,7 +46,7 @@ export function scorePersonality(answers) {
   let styleCode = "";
   for (const axis of STYLE_AXIS_KEYS) {
     const items = QUESTIONS.filter((question) => question.axis === axis);
-    const result = scoreAxis(items, answers, -8);
+    const result = scoreAxis(items, answers, -4);
     const definition = STYLE_AXES[axis];
     const first = result.preference === "first";
     styles[axis] = {
@@ -70,15 +70,15 @@ export function validateQuestionBank() {
   const ids = new Set();
   for (const axis of CORE_AXES) {
     const items = QUESTIONS.filter((question) => question.axis === axis);
-    if (items.length !== 12 || items.filter((item) => item.key === 1).length !== 6) return false;
+    if (items.length !== 8 || items.filter((item) => item.key === 1).length !== 4) return false;
   }
   for (const axis of STYLE_AXIS_KEYS) {
     const items = QUESTIONS.filter((question) => question.axis === axis);
-    if (items.length !== 4 || items.filter((item) => item.key === 1).length !== 2) return false;
+    if (items.length !== 2 || items.filter((item) => item.key === 1).length !== 1) return false;
   }
   for (const item of QUESTIONS) {
     if (ids.has(item.id) || !Number.isInteger(item.key) || ![1, -1].includes(item.key)) return false;
     ids.add(item.id);
   }
-  return QUESTIONS.length === 60 && Object.keys(STYLE_PROFILES).length === 8;
+  return QUESTIONS.length === 38 && Object.keys(STYLE_PROFILES).length === 8;
 }
