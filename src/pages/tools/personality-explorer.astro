@@ -33,7 +33,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         <span id="question-count" class="question-count">Question 1 of 60</span>
       </div>
       <div class="progress-track" role="progressbar" aria-label="Assessment progress" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" id="progress-track"><span id="progress-fill"></span></div>
-      <h2 id="question-prompt" class="question-prompt"></h2>
+      <h2 id="question-prompt" class="question-prompt" tabindex="-1"></h2>
       <p class="answer-hint">Choose the response that best describes what is generally true of you.</p>
       <div id="answer-options" class="answer-options" role="group" aria-label="Your response">
         <button type="button" data-answer="1"><span>1</span> Strongly disagree</button>
@@ -53,7 +53,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     <section id="result-panel" class="result-panel" hidden aria-labelledby="result-title">
       <div class="result-heading">
         <p class="eyebrow">YOUR PERSONALITY PROFILE</p>
-        <h2 id="result-title">Your result is ready.</h2>
+        <h2 id="result-title" tabindex="-1">Your result is ready.</h2>
         <p id="result-intro" class="intro"></p>
       </div>
       <article class="result-card panel" id="share-card">
@@ -255,6 +255,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     $("share-whatsapp").href = `https://wa.me/?text=${encodeURIComponent(shareText + " " + url)}`;
     questionPanel.hidden = true;
     resultPanel.hidden = false;
+    $("result-title").focus();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
