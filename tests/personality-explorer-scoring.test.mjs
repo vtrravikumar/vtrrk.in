@@ -3,31 +3,41 @@ import assert from "node:assert/strict";
 import { QUESTIONS, STYLE_PROFILES } from "../src/utils/personality-explorer-data.mjs";
 import { scorePersonality, validateQuestionBank } from "../src/utils/personality-explorer-scoring.mjs";
 
-const answersFor = (value) => Object.fromEntries(QUESTIONS.map((question) => [question.id, value]));
+function answersFor({ core = "first", style = "first" } = {}) {
+  return Object.fromEntries(QUESTIONS.map((question) => {
+    const first = question.axis.length === 2 && ["EI", "SN", "TF", "JP"].includes(question.axis)
+      ? core === "first"
+      : style === "first";
+    return [question.id, question.key === (first ? 1 : -1) ? 5 : 1];
+  }));
+}
 
-test("question bank has 60 unique, balanced items", () => {
+const neutralAnswers = () => Object.fromEntries(QUESTIONS.map((question) => [question.id, 3]));
+
+test("question bank has 60 unique, balanced items and interleaves dimensions", () => {
   assert.equal(QUESTIONS.length, 60);
   assert.equal(new Set(QUESTIONS.map((question) => question.id)).size, 60);
   assert.equal(validateQuestionBank(), true);
+  assert.deepEqual(QUESTIONS.slice(0, 4).map((question) => question.axis), ["EI", "SN", "TF", "JP"]);
 });
 
-test("uniform agreement selects E-N-T-J and first behavioural poles", () => {
-  const result = scorePersonality(answersFor(5));
+test("first-pole responses select ENTJ and first behavioural poles", () => {
+  const result = scorePersonality(answersFor());
   assert.equal(result.type, "ENTJ");
   assert.equal(result.styleCode, "DND");
   assert.equal(result.styleProfile, "Deliberate Independent Deep-focus");
   assert.equal(result.dimensions.EI.score, 100);
 });
 
-test("uniform disagreement selects I-S-F-P and second behavioural poles", () => {
-  const result = scorePersonality(answersFor(1));
+test("second-pole responses select ISFP and second behavioural poles", () => {
+  const result = scorePersonality(answersFor({ core: "second", style: "second" }));
   assert.equal(result.type, "ISFP");
   assert.equal(result.styleCode, "ICW");
   assert.equal(result.dimensions.EI.score, 0);
 });
 
 test("neutral responses produce balanced dimensions and deterministic tie breaks", () => {
-  const result = scorePersonality(answersFor(3));
+  const result = scorePersonality(neutralAnswers());
   assert.equal(result.type, "ENTJ");
   assert.equal(result.dimensions.EI.balanced, true);
   assert.equal(result.dimensions.EI.score, 50);
@@ -35,15 +45,15 @@ test("neutral responses produce balanced dimensions and deterministic tie breaks
 });
 
 test("rejects missing, invalid, and extra answers", () => {
-  const missing = answersFor(3);
+  const missing = neutralAnswers();
   delete missing.EI01;
   assert.throws(() => scorePersonality(missing), RangeError);
 
-  const invalid = answersFor(3);
+  const invalid = neutralAnswers();
   invalid.EI01 = 6;
   assert.throws(() => scorePersonality(invalid), RangeError);
 
-  const extra = { ...answersFor(3), EXTRA: 3 };
+  const extra = { ...neutralAnswers(), EXTRA: 3 };
   assert.throws(() => scorePersonality(extra), RangeError);
 });
 
