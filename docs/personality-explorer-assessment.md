@@ -110,7 +110,7 @@ Interpretation:
 
 Tie handling:
 - Do not arbitrarily assign a strong preference.
-- For a displayed four-letter code only, use the higher-level profile's tie-break based on the unrounded raw total; if the raw total is exactly zero, use the first-listed letter but mark that dimension “balanced”.
+- For the four-letter code, use the first-listed letter as a deterministic display tie-break when the raw total is exactly zero, but always mark that dimension “balanced” and explain that the result is not a strong preference.
 - Always display the percentage and label a score from 45 through 55 as **“close preference”**.
 - Scores from 56–69 or 31–44 are **“moderate preference”**.
 - Scores 70 or higher or 30 or lower are **“clearer preference”**.
