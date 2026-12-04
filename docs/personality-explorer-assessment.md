@@ -33,12 +33,12 @@ The official framework describes preferences, not abilities or worth. Avoid “b
 
 ## 3. Questionnaire structure
 
-Total: **60 original statements**, answered on a five-point agreement scale.
+Total: **38 original statements**, answered on a five-point agreement scale.
 
-### Part A — Four-letter preference estimate (48 items)
+### Part A — Four-letter preference estimate (32 items)
 
-- 12 items per preference pair.
-- For each pair, write six items keyed toward each pole.
+- 8 items per preference pair.
+- For each pair, write four items keyed toward each pole.
 - Balance positively and negatively keyed statements; avoid obvious “good person” answers.
 - Use plain language, one idea per item, and everyday situations.
 - Ask about the respondent's usual preference, not what they believe they should do.
@@ -55,11 +55,11 @@ Dimensions and coverage:
 | T / F | Impersonal consistency versus people impact, principles versus values, analytical distance versus relational context |
 | J / P | Preference for plans and closure versus flexibility and options, preparation versus adapting, structured versus emergent work |
 
-### Part B — VTRRK behavioural style (12 items)
+### Part B — VTRRK behavioural style (6 items)
 
 This is an original, exploratory layer, not an official MBTI subtype or a validated extension of the MBTI model. It must be labelled **“VTRRK behavioural style”** or **“exploratory subtype”**.
 
-Use three independent four-item scales. Each scale has two items keyed toward each pole.
+Use three independent two-item scales. Each scale has one item keyed toward each pole.
 
 | Scale | Pole A | Pole B | What it explores |
 |---|---|---|---|
@@ -73,7 +73,7 @@ The three binary style scales create eight possible descriptive combinations. Us
 
 ## 4. Response scale
 
-Use the same five-point scale for all 60 statements:
+Use the same five-point scale for all 38 statements:
 
 1. Strongly disagree
 2. Somewhat disagree
@@ -97,11 +97,11 @@ For a response from 1 to 5, calculate:
 
 `contribution = (response - 3) × key`
 
-Sum the 12 contributions for a dimension. The possible range is -24 to +24.
+Sum the 8 contributions for a dimension. The possible range is -16 to +16.
 
 Convert to a first-pole preference score:
 
-`score = ((sum + 24) / 48) × 100`
+`score = ((sum + 16) / 32) × 100`
 
 Interpretation:
 - Score above 50: first-listed letter.
@@ -119,10 +119,10 @@ Percentages describe the direction and strength of answers in this questionnaire
 
 ### 5.2 Behavioural-style scales
 
-For each four-item scale:
-- Two items are keyed toward Pole A and two toward Pole B.
+For each two-item scale:
+- One item is keyed toward Pole A and one toward Pole B.
 - Apply the same signed-contribution approach.
-- Convert the sum to a 0–100 Pole A score using the same formula, with the four-item theoretical range (-8 to +8): `((sum + 8) / 16) × 100`.
+- Convert the sum to a 0–100 Pole A score using the same formula, with the two-item theoretical range (-4 to +4): `((sum + 4) / 8) × 100`.
 - A score above 50 selects Pole A; below 50 selects Pole B.
 - Exactly 50 is reported as “balanced”; for the descriptive combination only, use Pole A as the deterministic tie-break and retain the balanced marker.
 - Use “leans toward”, not “is”, in the narrative.
@@ -167,7 +167,7 @@ The generated post must remain editable in X's composer. Keep it concise and avo
 - Match the existing vtrrk.in editorial design system and `BaseLayout`.
 - Mobile-first, responsive, keyboard accessible.
 - One question per screen or a similarly calm, uncluttered presentation.
-- Visible progress such as “Question 12 of 60”.
+- Visible progress such as “Question 12 of 38”.
 - Use semantic fieldsets, legends, labels, focus states, and live announcements for progress/results.
 - Respect reduced-motion preferences.
 - Avoid countdown timers, forced registration, pop-ups, and manipulative urgency.
@@ -187,9 +187,9 @@ The generated post must remain editable in X's composer. Keep it concise and avo
 
 ## 10. Acceptance criteria
 
-- Exactly 60 original questions: 48 core + 12 behavioural-style.
-- Each core dimension has 12 items, evenly keyed six per pole.
-- Each behavioural scale has four items, evenly keyed two per pole.
+- Exactly 38 original questions: 32 core + 6 behavioural-style.
+- Each core dimension has 8 items, evenly keyed four per pole.
+- Each behavioural scale has two items, evenly keyed one per pole.
 - All response combinations score deterministically, including ties and boundary values.
 - All 16 four-letter combinations and all eight behavioural-style combinations map to a result.
 - No result is described as rare or scientifically validated.
