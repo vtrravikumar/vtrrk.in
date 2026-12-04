@@ -106,7 +106,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 </BaseLayout>
 
 <script>
-  import { QUESTIONS } from "../../utils/personality-explorer-data.mjs";
+  import { QUESTIONS, STYLE_AXES } from "../../utils/personality-explorer-data.mjs";
   import { scorePersonality } from "../../utils/personality-explorer-scoring.mjs";
 
   const $ = (id) => document.getElementById(id);
@@ -222,19 +222,33 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     $("dimension-results").append(wrapper);
   }
 
+  function styleSummary(result) {
+    return Object.values(result.styles).some((item) => item.balanced)
+      ? "Mixed behavioural style"
+      : result.styleProfile;
+  }
+
+  function styleExplanation(result) {
+    return Object.entries(result.styles).map(([axis, item]) => {
+      const definition = STYLE_AXES[axis];
+      return item.balanced
+        ? `balanced between ${definition.first.toLowerCase()} and ${definition.second.toLowerCase()}`
+        : `leans toward ${item.label.toLowerCase()}`;
+    }).join("; ");
+  }
+
   function renderResults(result) {
     latestResult = result;
     const [title, description] = profileCopy[result.type];
     $("result-type").textContent = result.type;
     $("result-archetype").textContent = title;
     $("result-tagline").textContent = description;
-    $("result-intro").textContent = `Your responses point toward ${result.type}. Here is a snapshot of the preferences and behavioural tendencies you reported.`;
+    $("result-intro").textContent = `Your responses map to the ${result.type} profile for display. Close and balanced preferences are marked below; the four-letter code is a shorthand, not a fixed label.`;
     $("dimension-results").replaceChildren();
     for (const axis of ["EI", "SN", "TF", "JP"]) addDimensionResult(axis, result.dimensions[axis]);
 
-    const styleLabels = Object.values(result.styles).map((item) => item.label);
-    $("style-title").textContent = result.styleProfile;
-    $("style-description").textContent = `Your answers lean toward ${styleLabels.join(", ").toLowerCase()}. These are exploratory tendencies, not fixed traits or an official MBTI subtype.`;
+    $("style-title").textContent = styleSummary(result);
+    $("style-description").textContent = `Your answers ${styleExplanation(result)}. These are exploratory tendencies, not fixed traits or an official MBTI subtype.`;
 
     const letters = result.type.split("");
     $("strength-list").replaceChildren();
@@ -249,7 +263,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     });
     $("communication-copy").textContent = `You may find it useful to explain your preferences openly: how you like to exchange ideas, what kind of information helps you, which considerations matter in decisions, and how much structure supports your work. Ask others about their preferences too.`;
     $("reflection-copy").textContent = "Which part of this result feels most familiar, and which part changes depending on the people, place or task? Think of one recent situation that supports your answer.";
-    const shareText = `I discovered my personality profile: ${result.type} — ${title}, with a ${result.styleProfile} behavioural style. Curious what yours is? Take the assessment:`;
+    const shareText = `I discovered my personality profile: ${result.type} — ${title}, with a ${styleSummary(result).toLowerCase()} behavioural style. Curious what yours is? Take the assessment:`;
     const url = "https://vtrrk.in/tools/personality-explorer/";
     $("share-x").href = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(url)}`;
     $("share-whatsapp").href = `https://wa.me/?text=${encodeURIComponent(shareText + " " + url)}`;
@@ -354,7 +368,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     y += 58;
     context.fillStyle = dark ? "#f4f6fa" : "#172033";
     context.font = "700 38px Arial";
-    context.fillText(latestResult.styleProfile, 84, y);
+    context.fillText(styleSummary(latestResult), 84, y);
     context.fillStyle = dark ? "#bdc7d5" : "#596579";
     context.font = "26px Arial";
     context.fillText("Discover your own profile:", 84, 1350);
