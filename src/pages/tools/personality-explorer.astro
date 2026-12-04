@@ -232,8 +232,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     return Object.entries(result.styles).map(([axis, item]) => {
       const definition = STYLE_AXES[axis];
       return item.balanced
-        ? `balanced between ${definition.first.toLowerCase()} and ${definition.second.toLowerCase()}`
-        : `leans toward ${item.label.toLowerCase()}`;
+        ? `${definition.first} / ${definition.second}: balanced`
+        : `${axis === "WR" ? "Working rhythm" : axis === "CO" ? "Collaboration" : "Attention style"}: leans toward ${item.label.toLowerCase()}`;
     }).join("; ");
   }
 
@@ -248,7 +248,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     for (const axis of ["EI", "SN", "TF", "JP"]) addDimensionResult(axis, result.dimensions[axis]);
 
     $("style-title").textContent = styleSummary(result);
-    $("style-description").textContent = `Your answers ${styleExplanation(result)}. These are exploratory tendencies, not fixed traits or an official MBTI subtype.`;
+    $("style-description").textContent = `Your behavioural-style scales: ${styleExplanation(result)}. These are exploratory tendencies, not fixed traits or an official MBTI subtype.`;
 
     const letters = result.type.split("");
     $("strength-list").replaceChildren();
